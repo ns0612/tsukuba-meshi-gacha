@@ -1,40 +1,118 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>つくば飯ガチャ - つくばの飲食店をランダム決定</title>
-    <meta name="description" content="筑波大生やつくば市民必見！今日のランチやディナーに迷ったら「つくば飯ガチャ」でお店をランダムに決めよう。">
-    <style>
-        body {
-            font-family: sans-serif;
-            text-align: center;
-            padding: 50px 20px;
-            background-color: #f7f9fa;
-            color: #333;
-        }
-        h1 { font-size: 2.2rem; color: #2c3e50; }
-        p { font-size: 1.1rem; color: #666; max-width: 600px; margin: 20px auto; line-height: 1.6; }
-        .btn {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 15px 35px;
-            background-color: #ff5722;
-            color: white;
-            text-decoration: none;
-            font-size: 1.2rem;
-            font-weight: bold;
-            border-radius: 30px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            transition: background 0.2s;
-        }
-        .btn:hover { background-color: #e64a19; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>つくば飯ガチャ｜つくば・筑波大周辺のランチ・夕飯をランダムで決める</title>
+<meta name="description" content="つくば市・筑波大周辺の飲食店をランダムで決めるWebアプリ「つくば飯ガチャ」。予算やエリアで絞って、今日のランチや夜ご飯のお店をガチャで選べます。">
+<!-- 公開ページのURLが分かったら、下の2行の URL を書き換えて、このコメントの外に出してください
+<link rel="canonical" href="URL">
+<meta property="og:url" content="URL">
+-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"つくば飯ガチャ","description":"つくば市・筑波大周辺の飲食店をランダムで決めるWebアプリ","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":["ja","en"]}
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="つくば飯ガチャ">
+<meta property="og:description" content="今日のごはんに迷ったら、ガチャで決めよう。">
+<meta name="theme-color" content="#1e2a55">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍚</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
+<style>
+:root{--navy:#1e2a55;--or:#d9480f;--yolk:#ffc531;--bg:#eef1f7;--ink:#171a2b;--sub:#545a70;--disp:"Dela Gothic One","Hiragino Sans","Noto Sans JP",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8}
+.top{background:var(--navy);color:#fff;text-align:center;padding:36px 20px 190px}
+h1{margin:0;font:400 clamp(2rem,10vw,3.6rem)/1.35 var(--disp)}
+.top p{margin:12px auto 0;max-width:30em;color:#dfe4f5}
+.name{font-family:var(--disp);color:var(--yolk);margin-bottom:6px}
+main{max-width:640px;margin:0 auto;padding:0 20px}
+/* カード：タップで裏返る */
+.flip{display:block;width:200px;height:280px;margin:-160px auto 0;padding:0;border:0;background:none;perspective:900px;cursor:pointer;font:inherit}
+.in{position:relative;display:block;width:100%;height:100%;transform:rotate(-5deg);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-radius:18px;border:8px solid #cdd6ea;box-shadow:0 14px 30px rgba(23,26,43,.3);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{background:repeating-linear-gradient(45deg,var(--or) 0 18px,#111 18px 36px)}
+.bowl{width:120px;height:120px;border-radius:50%;background:#fffaf0;border:5px solid var(--yolk);font-size:62px;line-height:110px;text-align:center}
+.tag{background:#111;color:var(--yolk);border:2px solid var(--yolk);border-radius:10px;padding:2px 12px;font-weight:800;font-size:14px}
+.front{transform:rotateY(180deg);background:#fff;border-color:var(--yolk);text-align:center;padding:14px}
+.front b{font:400 1.35rem/1.5 var(--disp);color:var(--navy)}
+.hint{text-align:center;color:var(--sub);font-size:13px;margin:14px 0 0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:62px;margin:18px auto 0;max-width:360px;border-radius:18px;background:var(--or);color:#fff;font:400 1.2rem var(--disp);text-decoration:none;box-shadow:0 6px 0 #8f2f08}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #8f2f08}
+.btn:focus-visible,.flip:focus-visible{outline:4px solid var(--yolk);outline-offset:4px}
+h2{font:400 1.35rem var(--disp);color:var(--navy);margin:56px 0 14px;text-align:center}
+ol{list-style:none;counter-reset:s;margin:0;padding:0}
+ol li{counter-increment:s;display:flex;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:14px;margin-bottom:10px}
+ol li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font:400 1rem/36px var(--disp);text-align:center}
+dl{margin:0;background:#fff;border-radius:18px;padding:4px 18px}
+dl div{padding:14px 0;border-bottom:1px solid #dfe3ee}dl div:last-child{border:0}
+dt{font-weight:800}dd{margin:0;color:var(--sub);font-size:.92rem}
+main>p:not(.hint){background:#fff;border-radius:18px;padding:16px 18px}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:32px 20px 40px}
+@media (prefers-reduced-motion:reduce){.in{transition:none}}
+#lang{display:block;margin:-20px 0 8px auto;min-height:44px;padding:0 16px;border:1px solid #fff;border-radius:999px;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+</style>
 </head>
 <body>
-    <h1>つくば飯ガチャ</h1>
-    <p>筑波大周辺やつくば市内の飲食店の中から、今日の気分にぴったりなお店をランダムで引き当てるWebアプリです。お店選びのマンネリを解消しよう！</p>
-    
-    <a href="https://script.google.com/macros/s/AKfycbwvNXLkEU-6yQnccLWwTAUzJG3t6sWIF3jlzCGEiZ4zpuVFsHVV21M-5HzVgsY8-rSBVw/exec" class="btn" target="_blank">アプリを起動する</a>
+<header class="top">
+  <button type="button" id="lang" lang="en">English</button>
+  <div class="name" data-en="🍚 Tsukuba Meshi Gacha">🍚 つくば飯ガチャ</div>
+  <h1 data-en="Where to&lt;br&gt;eat today?">今日、<br>どこで食べる？</h1>
+  <p data-en="A web app that picks one random restaurant around the University of Tsukuba and across Tsukuba City.">筑波大周辺やつくば市内の飲食店から、ランダムで1軒を引き当てるWebアプリです。</p>
+</header>
+<main>
+  <button type="button" class="flip" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">
+    <span class="in">
+      <span class="face back"><span class="bowl">🍚</span><span class="tag" data-en="Meshi Gacha">つくば飯ガチャ</span></span>
+      <span class="face front"><b data-en="See you&lt;br&gt;in the app!">続きは<br>アプリで！</b><span data-en="Draw a card to find out&lt;br&gt;where you’re going">どのお店が出るかは<br>引いてからのお楽しみ</span></span>
+    </span>
+  </button>
+  <p class="hint" data-en="Tap the card to flip it">カードをタップすると裏返ります</p>
+  <a class="btn" href="https://script.google.com/macros/s/AKfycbwvNXLkEU-6yQnccLWwTAUzJG3t6sWIF3jlzCGEiZ4zpuVFsHVV21M-5HzVgsY8-rSBVw/exec" target="_blank" rel="noopener" data-en="Go draw a card">ガチャを引きに行く</a>
+
+  <h2 data-en="How it works">使い方</h2>
+  <ol>
+    <li data-en="Pick filters such as area or budget (optional)">エリア・予算などで条件を選ぶ（選ばなくてもOK）</li>
+    <li data-en="Spin and tear open the card pack">ルーレットを回して、カードのパックを開ける</li>
+    <li data-en="Check the map, go eat, then leave a review">地図を見てお店へ。食べたら感想を残す</li>
+  </ol>
+
+  <h2 data-en="Features">できること</h2>
+  <dl>
+    <div><dt data-en="Show only open shops">営業中のお店に絞る</dt><dd data-en="Works for shops with registered opening hours.">営業時間が登録されている店が対象です。</dd></div>
+    <div><dt data-en="Build your collection">図鑑を集める</dt><dd data-en="Track shops you’ve drawn and visited.">引いた店と行った店を記録できます。</dd></div>
+    <div><dt data-en="Share with friends">友だちに共有する</dt><dd data-en="Send the shop you drew.">当たったお店をそのまま送れます。</dd></div>
+    <div><dt data-en="Read and write reviews">口コミを読む・書く</dt><dd data-en="Leave star ratings and reviews with photos.">星の評価と写真つきの感想を残せます。</dd></div>
+  </dl>
+  <a class="btn" href="https://script.google.com/macros/s/AKfycbwvNXLkEU-6yQnccLWwTAUzJG3t6sWIF3jlzCGEiZ4zpuVFsHVV21M-5HzVgsY8-rSBVw/exec" target="_blank" rel="noopener" data-en="Open the app">アプリを起動する</a>
+</main>
+<main>
+  <h2 data-en="Can’t decide where to eat?">つくばでご飯に迷ったら</h2>
+  <p data-en="Always having lunch at the same place? Can’t agree on dinner with friends? Pick a random shop near the university, using areas such as Amakubo, Kasuga or Hirasuna as your base.">「ランチがいつも同じ店になる」「友だちと夜ご飯の行き先が決まらない」。そんなときに、天久保・春日・平砂など筑波大周辺を基準にして、お店をランダムで選べます。</p>
+  <h2 data-en="FAQ">よくある質問</h2>
+  <dl>
+    <div><dt data-en="Can I set a budget or distance?">予算や距離は指定できますか？</dt><dd data-en="Yes. Filter by budget, distance from a base area, independent or chain, and keyword.">できます。予算、基準エリアからの距離、個人店かチェーン店か、キーワードで絞れます。</dd></div>
+    <div><dt data-en="Does it work on phones?">スマホで使えますか？</dt><dd data-en="Yes. It runs in your browser, so nothing to install.">ブラウザで使えるので、アプリのインストールは不要です。</dd></div>
+    <div><dt data-en="Is it available in English?">英語でも使えますか？</dt><dd data-en="Yes. Use the button at the top right of the app.">画面右上のボタンで英語に切り替えられます。Also available in English.</dd></div>
+  </dl>
+</main>
+<footer data-en="Hours and menus may change. Please check with the shop before you go.">営業時間やメニューは変わることがあります。お出かけ前にお店の最新情報を確認してください。</footer>
+<script>
+(function(){
+  var els=document.querySelectorAll('[data-en]'),btn=document.getElementById('lang');
+  els.forEach(function(e){e.dataset.ja=e.innerHTML});
+  function set(l){
+    els.forEach(function(e){e.innerHTML=l==='en'?e.dataset.en:e.dataset.ja});
+    document.documentElement.lang=l;
+    document.title=l==='en'?'Tsukuba Meshi Gacha | Random restaurant picker in Tsukuba':'つくば飯ガチャ｜つくば・筑波大周辺のランチ・夕飯をランダムで決める';
+    btn.textContent=l==='en'?'日本語':'English';btn.lang=l==='en'?'ja':'en';
+  }
+  var saved='';try{saved=localStorage.getItem('lpLang')||''}catch(e){}
+  var q=new URLSearchParams(location.search).get('lang');
+  set((q||saved||((navigator.language||'ja').indexOf('ja')===0?'ja':'en'))==='en'?'en':'ja');
+  btn.onclick=function(){var l=document.documentElement.lang==='en'?'ja':'en';set(l);try{localStorage.setItem('lpLang',l)}catch(e){}};
+})();
+</script>
 </body>
 </html>
