@@ -1,118 +1,685 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>つくば飯ガチャ｜つくば・筑波大周辺のランチ・夕飯をランダムで決める</title>
-<meta name="description" content="つくば市・筑波大周辺の飲食店をランダムで決めるWebアプリ「つくば飯ガチャ」。予算やエリアで絞って、今日のランチや夜ご飯のお店をガチャで選べます。">
-<!-- 公開ページのURLが分かったら、下の2行の URL を書き換えて、このコメントの外に出してください
-<link rel="canonical" href="URL">
-<meta property="og:url" content="URL">
--->
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"つくば飯ガチャ","description":"つくば市・筑波大周辺の飲食店をランダムで決めるWebアプリ","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":["ja","en"]}
-</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<!-- SEO対策 -->
+<title>つくば飯ガチャ｜筑波大学周辺・つくば市のランチと夜ご飯をガチャで決めよう</title>
+
+<meta name="description" content="つくば市で今日のご飯に迷ったら、つくば飯ガチャ。天久保・春日など筑波大学周辺で、予算や距離、営業中のお店に絞ってランダムに選べます。1枚引きも3連ガチャもスマホのブラウザから。">
+
+<link rel="canonical" href="https://tsukuba-305.github.io/tsukuba-meshi-gacha/">
+
+<!-- SNS共有設定 -->
+<meta property="og:url" content="https://tsukuba-305.github.io/tsukuba-meshi-gacha/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="つくば飯ガチャ">
-<meta property="og:description" content="今日のごはんに迷ったら、ガチャで決めよう。">
-<meta name="theme-color" content="#1e2a55">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="つくば飯ガチャ｜今日、どこで食べる？">
+<meta property="og:description" content="筑波大学周辺・つくば市の飲食店から今日の一軒を引こう。">
+
+<meta name="theme-color" content="#101c31">
+
+<!-- ファビコン -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍚</text></svg>">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
+
+<!-- Google検索用構造化データ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "つくば飯ガチャ",
+  "url": "https://script.google.com/macros/s/AKfycbwvNXLkEU-6yQnccLWwTAUzJG3t6sWIF3jlzCGEiZ4zpuVFsHVV21M-5HzVgsY8-rSBVw/exec",
+  "mainEntityOfPage": "https://tsukuba-305.github.io/tsukuba-meshi-gacha/",
+  "inLanguage": ["ja", "en"],
+  "operatingSystem": "Any",
+  "applicationCategory": "LifestyleApplication",
+  "description": "筑波大学周辺やつくば市内の飲食店を条件で絞り、ランダムに選べるWebアプリ。"
+}
+</script>
+
 <style>
-:root{--navy:#1e2a55;--or:#d9480f;--yolk:#ffc531;--bg:#eef1f7;--ink:#171a2b;--sub:#545a70;--disp:"Dela Gothic One","Hiragino Sans","Noto Sans JP",sans-serif;color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8}
-.top{background:var(--navy);color:#fff;text-align:center;padding:36px 20px 190px}
-h1{margin:0;font:400 clamp(2rem,10vw,3.6rem)/1.35 var(--disp)}
-.top p{margin:12px auto 0;max-width:30em;color:#dfe4f5}
-.name{font-family:var(--disp);color:var(--yolk);margin-bottom:6px}
-main{max-width:640px;margin:0 auto;padding:0 20px}
-/* カード：タップで裏返る */
-.flip{display:block;width:200px;height:280px;margin:-160px auto 0;padding:0;border:0;background:none;perspective:900px;cursor:pointer;font:inherit}
-.in{position:relative;display:block;width:100%;height:100%;transform:rotate(-5deg);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
-.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-radius:18px;border:8px solid #cdd6ea;box-shadow:0 14px 30px rgba(23,26,43,.3);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.back{background:repeating-linear-gradient(45deg,var(--or) 0 18px,#111 18px 36px)}
-.bowl{width:120px;height:120px;border-radius:50%;background:#fffaf0;border:5px solid var(--yolk);font-size:62px;line-height:110px;text-align:center}
-.tag{background:#111;color:var(--yolk);border:2px solid var(--yolk);border-radius:10px;padding:2px 12px;font-weight:800;font-size:14px}
-.front{transform:rotateY(180deg);background:#fff;border-color:var(--yolk);text-align:center;padding:14px}
-.front b{font:400 1.35rem/1.5 var(--disp);color:var(--navy)}
-.hint{text-align:center;color:var(--sub);font-size:13px;margin:14px 0 0}
-.btn{display:flex;align-items:center;justify-content:center;min-height:62px;margin:18px auto 0;max-width:360px;border-radius:18px;background:var(--or);color:#fff;font:400 1.2rem var(--disp);text-decoration:none;box-shadow:0 6px 0 #8f2f08}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #8f2f08}
-.btn:focus-visible,.flip:focus-visible{outline:4px solid var(--yolk);outline-offset:4px}
-h2{font:400 1.35rem var(--disp);color:var(--navy);margin:56px 0 14px;text-align:center}
-ol{list-style:none;counter-reset:s;margin:0;padding:0}
-ol li{counter-increment:s;display:flex;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:14px;margin-bottom:10px}
-ol li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font:400 1rem/36px var(--disp);text-align:center}
-dl{margin:0;background:#fff;border-radius:18px;padding:4px 18px}
-dl div{padding:14px 0;border-bottom:1px solid #dfe3ee}dl div:last-child{border:0}
-dt{font-weight:800}dd{margin:0;color:var(--sub);font-size:.92rem}
-main>p:not(.hint){background:#fff;border-radius:18px;padding:16px 18px}
-footer{text-align:center;color:var(--sub);font-size:12px;padding:32px 20px 40px}
-@media (prefers-reduced-motion:reduce){.in{transition:none}}
-#lang{display:block;margin:-20px 0 8px auto;min-height:44px;padding:0 16px;border:1px solid #fff;border-radius:999px;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #f4d394;
+  --line: #ffffff29;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: #101c31;
+  color: #fafafa;
+  font: 16px/1.85 system-ui,
+        "Yu Gothic",
+        sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+
+nav,
+section,
+footer {
+  width: min(90%, 1020px);
+  margin: auto;
+}
+
+/* =========================
+   ヘッダー
+========================= */
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 74px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+nav b {
+  margin-right: auto;
+  font-size: 19px;
+}
+
+nav a:hover,
+summary:hover {
+  color: var(--gold);
+}
+
+header,
+article {
+  border-bottom: 1px solid var(--line);
+}
+
+/* =========================
+   メインビジュアル
+========================= */
+
+article {
+  background:
+    radial-gradient(
+      ellipse at 73% 48%,
+      #284866,
+      transparent 57%
+    );
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 54% 46%;
+  align-items: center;
+  padding: 76px 0;
+}
+
+small {
+  font: bold 12px system-ui;
+  letter-spacing: .23em;
+  color: var(--gold);
+}
+
+h1 {
+  font-size: clamp(46px, 5vw, 70px);
+  line-height: 1.26;
+  letter-spacing: .02em;
+  margin: 15px 0 22px;
+}
+
+p,
+footer {
+  color: #c6d4e7;
+}
+
+.hero p {
+  max-width: 440px;
+  margin: 0 0 26px;
+}
+
+/* =========================
+   ガチャ起動ボタン
+========================= */
+
+.btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(100%, 340px);
+  background: var(--gold);
+  color: #161e2c;
+  font-weight: 800;
+  padding: 12px 24px;
+  border-radius: 13px;
+  box-shadow: 0 4px #ad8349;
+}
+
+.btn:after {
+  content: "→";
+  font-size: 21px;
+}
+
+.btn:hover {
+  background: #ffe6b9;
+}
+
+/* =========================
+   ガチャカード
+========================= */
+
+.deck {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  font-size: clamp(14px, 1.65vw, 20px);
+}
+
+.deck:before,
+.deck:after,
+.card {
+  content: "";
+  width: 11.5em;
+  aspect-ratio: .704;
+  border: 3px solid var(--gold);
+  border-radius: .8em;
+  outline: 1px solid #eac984aa;
+  outline-offset: -9px;
+  background:
+    linear-gradient(
+      135deg,
+      #203b5a,
+      #11213b
+    );
+  box-shadow: 0 18px 28px #06102270;
+}
+
+.deck:before,
+.deck:after {
+  position: absolute;
+  z-index: -1;
+  transform: translateX(-23%) rotate(-16deg);
+  opacity: .72;
+}
+
+.deck:after {
+  transform: translateX(23%) rotate(16deg);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1em;
+  transform: rotate(-3deg);
+  color: var(--gold);
+  transition: transform .25s;
+}
+
+.deck:hover .card {
+  transform: translateY(-8px) rotate(2deg);
+}
+
+.card small {
+  font-size: .58em;
+  letter-spacing: .55em;
+}
+
+svg {
+  width: 58%;
+}
+
+/* =========================
+   使い方
+========================= */
+
+section {
+  padding: 54px 0;
+}
+
+h2 {
+  font-size: 28px;
+  margin: 4px 0 24px;
+}
+
+ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  background: #192a43;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 25px;
+}
+
+h3 {
+  margin: 7px 0;
+}
+
+li p,
+details p {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* =========================
+   よくある質問
+========================= */
+
+#faq {
+  border-top: 1px solid var(--line);
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+}
+
+summary {
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary:after {
+  content: "＋";
+  color: var(--gold);
+}
+
+details[open] summary:after {
+  content: "−";
+}
+
+details p {
+  padding-top: 12px;
+}
+
+#faq .btn {
+  margin: 40px auto 0;
+}
+
+/* =========================
+   フッター
+========================= */
+
+footer {
+  text-align: center;
+  font-size: 13px;
+  padding: 0 0 36px;
+}
+
+/* =========================
+   スマホ対応
+========================= */
+
+@media(max-width: 760px) {
+
+  nav {
+    gap: 14px;
+    font-size: 12px;
+    height: 60px;
+  }
+
+  nav b {
+    font-size: 15px;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 32px 0 40px;
+  }
+
+  .intro {
+    display: contents;
+  }
+
+  h1 {
+    font-size: clamp(28px, 7.8vw, 44px);
+    margin: 10px 0 26px;
+  }
+
+  br {
+    display: none;
+  }
+
+  .deck {
+    order: 1;
+    font-size: 13px;
+    width: 100%;
+  }
+
+  .hero p {
+    order: 2;
+    margin: 28px auto 18px;
+    font-size: 14px;
+  }
+
+  .hero .btn {
+    order: 3;
+  }
+
+  article {
+    background:
+      radial-gradient(
+        ellipse at center,
+        #284866,
+        transparent 72%
+      );
+  }
+
+  ol {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  section {
+    padding: 34px 0;
+  }
+
+  li {
+    padding: 18px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+}
+
+/* アニメーション軽減設定 */
+
+@media(prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+
 </style>
 </head>
-<body>
-<header class="top">
-  <button type="button" id="lang" lang="en">English</button>
-  <div class="name" data-en="🍚 Tsukuba Meshi Gacha">🍚 つくば飯ガチャ</div>
-  <h1 data-en="Where to&lt;br&gt;eat today?">今日、<br>どこで食べる？</h1>
-  <p data-en="A web app that picks one random restaurant around the University of Tsukuba and across Tsukuba City.">筑波大周辺やつくば市内の飲食店から、ランダムで1軒を引き当てるWebアプリです。</p>
-</header>
-<main>
-  <button type="button" class="flip" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">
-    <span class="in">
-      <span class="face back"><span class="bowl">🍚</span><span class="tag" data-en="Meshi Gacha">つくば飯ガチャ</span></span>
-      <span class="face front"><b data-en="See you&lt;br&gt;in the app!">続きは<br>アプリで！</b><span data-en="Draw a card to find out&lt;br&gt;where you’re going">どのお店が出るかは<br>引いてからのお楽しみ</span></span>
-    </span>
-  </button>
-  <p class="hint" data-en="Tap the card to flip it">カードをタップすると裏返ります</p>
-  <a class="btn" href="https://script.google.com/macros/s/AKfycbwvNXLkEU-6yQnccLWwTAUzJG3t6sWIF3jlzCGEiZ4zpuVFsHVV21M-5HzVgsY8-rSBVw/exec" target="_blank" rel="noopener" data-en="Go draw a card">ガチャを引きに行く</a>
 
-  <h2 data-en="How it works">使い方</h2>
+<body>
+
+<!-- ヘッダー -->
+
+<header>
+
+  <nav>
+    <b>🍚 つくば飯ガチャ</b>
+
+    <a href="#how">使い方</a>
+
+    <a href="#faq">よくある質問</a>
+  </nav>
+
+</header>
+
+<main>
+
+<!-- メインビジュアル -->
+
+<article>
+
+  <section class="hero">
+
+    <div class="intro">
+
+      <small>TSUKUBA / MESHI GACHA</small>
+
+      <h1>今日、<br>どこで食べる？</h1>
+
+      <p>
+        筑波大学周辺やつくば市内で、ランチや夜ご飯に迷ったら。
+        つくば飯ガチャが、条件に合うお店からランダムに一軒を選びます。
+      </p>
+
+      <a
+        class="btn"
+        href="https://script.google.com/macros/s/AKfycbwvNXLkEU-6yQnccLWwTAUzJG3t6sWIF3jlzCGEiZ4zpuVFsHVV21M-5HzVgsY8-rSBVw/exec"
+      >
+        アプリで今日の一軒を引く
+      </a>
+
+    </div>
+
+    <!-- ガチャカード -->
+
+    <a
+      class="deck"
+      href="https://script.google.com/macros/s/AKfycbwvNXLkEU-6yQnccLWwTAUzJG3t6sWIF3jlzCGEiZ4zpuVFsHVV21M-5HzVgsY8-rSBVw/exec"
+      aria-label="つくば飯ガチャを開く"
+    >
+
+      <div class="card">
+
+        <small>TSUKUBA</small>
+
+        <!-- ご飯のイラスト -->
+
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+
+          <circle
+            cx="60"
+            cy="60"
+            r="60"
+            fill="#fff6e6"
+          />
+
+          <g
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="3.5"
+            stroke="#16181f"
+          >
+
+            <!-- 湯気 -->
+            <path
+              d="M43 32q-7-8 0-16M60 28q-7-8 0-16M77 32q-7-8 0-16"
+              stroke="#eb6917"
+              fill="none"
+            />
+
+            <!-- ご飯 -->
+            <path
+              d="M23 66Q23 53 36 49Q55 25 77 44Q96 49 97 66Z"
+              fill="white"
+            />
+
+            <path
+              d="M42 55l5-2m11-8 5 2m11 8 5 2m-23 1 4 1"
+              stroke="#c2c8ce"
+            />
+
+            <!-- お茶碗 -->
+            <path
+              d="M49 97l-3 10h28l-3-10Z"
+            />
+
+            <path
+              d="M18 65H102C96 114 26 114 18 65Z"
+              fill="#ff6b0a"
+            />
+
+            <path
+              d="M31 76H89"
+              stroke="#ffda65"
+              stroke-width="5"
+            />
+
+          </g>
+
+        </svg>
+
+        <strong>つくば飯ガチャ</strong>
+
+      </div>
+
+    </a>
+
+  </section>
+
+</article>
+
+<!-- 使い方 -->
+
+<section id="how">
+
+  <small>HOW TO PLAY</small>
+
+  <h2>つくば飯ガチャの使い方</h2>
+
   <ol>
-    <li data-en="Pick filters such as area or budget (optional)">エリア・予算などで条件を選ぶ（選ばなくてもOK）</li>
-    <li data-en="Spin and tear open the card pack">ルーレットを回して、カードのパックを開ける</li>
-    <li data-en="Check the map, go eat, then leave a review">地図を見てお店へ。食べたら感想を残す</li>
+
+    <li>
+
+      <small>STEP 01</small>
+
+      <h3>条件を選ぶ</h3>
+
+      <p>
+        授業の合間のランチなら「営業中」と「1,000円以下」。
+        初めてのお店に行きたい日は「未訪問のみ」を選ぼう。
+      </p>
+
+    </li>
+
+    <li>
+
+      <small>STEP 02</small>
+
+      <h3>カードを引く</h3>
+
+      <p>
+        一軒に決めたいときは「1枚引く」。
+        友だちと候補を見比べたいときは「3連ガチャ」で引いてみよう。
+      </p>
+
+    </li>
+
+    <li>
+
+      <small>STEP 03</small>
+
+      <h3>地図を見て、お店へ</h3>
+
+      <p>
+        引いたお店を友だちに共有して、地図で場所を確認。
+        食べに行ったら図鑑に記録しよう。
+      </p>
+
+    </li>
+
   </ol>
 
-  <h2 data-en="Features">できること</h2>
-  <dl>
-    <div><dt data-en="Show only open shops">営業中のお店に絞る</dt><dd data-en="Works for shops with registered opening hours.">営業時間が登録されている店が対象です。</dd></div>
-    <div><dt data-en="Build your collection">図鑑を集める</dt><dd data-en="Track shops you’ve drawn and visited.">引いた店と行った店を記録できます。</dd></div>
-    <div><dt data-en="Share with friends">友だちに共有する</dt><dd data-en="Send the shop you drew.">当たったお店をそのまま送れます。</dd></div>
-    <div><dt data-en="Read and write reviews">口コミを読む・書く</dt><dd data-en="Leave star ratings and reviews with photos.">星の評価と写真つきの感想を残せます。</dd></div>
-  </dl>
-  <a class="btn" href="https://script.google.com/macros/s/AKfycbwvNXLkEU-6yQnccLWwTAUzJG3t6sWIF3jlzCGEiZ4zpuVFsHVV21M-5HzVgsY8-rSBVw/exec" target="_blank" rel="noopener" data-en="Open the app">アプリを起動する</a>
+</section>
+
+<!-- よくある質問 -->
+
+<section id="faq">
+
+  <small>FAQ</small>
+
+  <h2>よくある質問</h2>
+
+  <details>
+
+    <summary>
+      筑波大学の近くで歩いて行けるお店を探せますか？
+    </summary>
+
+    <p>
+      天久保・春日・平砂などを基準に、距離で候補を絞れます。
+      実際の道順は地図で確認してください。
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      今開いているお店だけを選べますか？
+    </summary>
+
+    <p>
+      「営業中」を選ぶと、登録された営業時間をもとに候補を絞れます。
+      臨時休業などはお店の最新情報をご確認ください。
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      ガチャで引いたお店は後から見られますか？
+    </summary>
+
+    <p>
+      「図鑑」で引いたお店や行ったお店を振り返れます。
+      写真付きの口コミや星の評価も残せます。
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      スマホにインストールが必要ですか？
+    </summary>
+
+    <p>
+      インストールは不要です。
+      スマホのブラウザで開けます。
+      アプリ右上の「English」で英語表示にも切り替えられます。
+    </p>
+
+  </details>
+
+  <!-- アプリ起動ボタン -->
+
+  <a
+    class="btn"
+    href="https://script.google.com/macros/s/AKfycbwvNXLkEU-6yQnccLWwTAUzJG3t6sWIF3jlzCGEiZ4zpuVFsHVV21M-5HzVgsY8-rSBVw/exec"
+  >
+    つくば飯ガチャを開く
+  </a>
+
+</section>
+
 </main>
-<main>
-  <h2 data-en="Can’t decide where to eat?">つくばでご飯に迷ったら</h2>
-  <p data-en="Always having lunch at the same place? Can’t agree on dinner with friends? Pick a random shop near the university, using areas such as Amakubo, Kasuga or Hirasuna as your base.">「ランチがいつも同じ店になる」「友だちと夜ご飯の行き先が決まらない」。そんなときに、天久保・春日・平砂など筑波大周辺を基準にして、お店をランダムで選べます。</p>
-  <h2 data-en="FAQ">よくある質問</h2>
-  <dl>
-    <div><dt data-en="Can I set a budget or distance?">予算や距離は指定できますか？</dt><dd data-en="Yes. Filter by budget, distance from a base area, independent or chain, and keyword.">できます。予算、基準エリアからの距離、個人店かチェーン店か、キーワードで絞れます。</dd></div>
-    <div><dt data-en="Does it work on phones?">スマホで使えますか？</dt><dd data-en="Yes. It runs in your browser, so nothing to install.">ブラウザで使えるので、アプリのインストールは不要です。</dd></div>
-    <div><dt data-en="Is it available in English?">英語でも使えますか？</dt><dd data-en="Yes. Use the button at the top right of the app.">画面右上のボタンで英語に切り替えられます。Also available in English.</dd></div>
-  </dl>
-</main>
-<footer data-en="Hours and menus may change. Please check with the shop before you go.">営業時間やメニューは変わることがあります。お出かけ前にお店の最新情報を確認してください。</footer>
-<script>
-(function(){
-  var els=document.querySelectorAll('[data-en]'),btn=document.getElementById('lang');
-  els.forEach(function(e){e.dataset.ja=e.innerHTML});
-  function set(l){
-    els.forEach(function(e){e.innerHTML=l==='en'?e.dataset.en:e.dataset.ja});
-    document.documentElement.lang=l;
-    document.title=l==='en'?'Tsukuba Meshi Gacha | Random restaurant picker in Tsukuba':'つくば飯ガチャ｜つくば・筑波大周辺のランチ・夕飯をランダムで決める';
-    btn.textContent=l==='en'?'日本語':'English';btn.lang=l==='en'?'ja':'en';
-  }
-  var saved='';try{saved=localStorage.getItem('lpLang')||''}catch(e){}
-  var q=new URLSearchParams(location.search).get('lang');
-  set((q||saved||((navigator.language||'ja').indexOf('ja')===0?'ja':'en'))==='en'?'en':'ja');
-  btn.onclick=function(){var l=document.documentElement.lang==='en'?'ja':'en';set(l);try{localStorage.setItem('lpLang',l)}catch(e){}};
-})();
-</script>
+
+<footer>
+  © つくば飯ガチャ
+</footer>
+
 </body>
 </html>
